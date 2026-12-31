@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_budget_form" model="ir.ui.view">
+        <field name="name">view_budget_form</field>
+        <field name="model">financial.budget</field>
+        <field name="arch" type="xml">
+<form string="Orçamento" duplicate="false">
+<header>
+    <button name="action_confirm" string="Confirmar" type="object" class="btn-primary" invisible="state != 'draft'"/>
+    <button name="action_close" string="Fechar mês" type="object" class="btn-primary" invisible="state != 'confirmed'"/>
+    <button name="action_reopen" string="Reabrir" type="object" invisible="state != 'done'"/>
+    <button name="action_load_fixed_items" string="Carregar fixos" type="object" invisible="not id or state == 'done'"/>
+    <button name="action_copy_previous" string="Copiar mês anterior" type="object" invisible="not id or state == 'done'"/>
+    <button name="action_bring_balance" string="Trazer saldo anterior" type="object" invisible="not id or state == 'done'"/>
+    <button name="action_export_xlsx" string="Exportar Excel" type="object" invisible="not id"/>
+    <field name="state" widget="statusbar"/>
+</header>
+<sheet>
+    <div class="oe_title"><h1><field name="name"/></h1></div>
+    <field name="currency_id" invisible="1"/>
+    <div class="alert alert-danger" role="alert" invisible="balance_planned &gt;= 0">
+        O plano gasta mais do que o dinheiro disponível. Reduza despesas ou poupança.
+    </div>
+    <div class="alert alert-warning" role="alert" invisible="expense_actual &lt;= expense_planned">
+        As despesas pagas já ultrapassam o previsto.
+    </div>
+    <group>
+        <group string="Período">
+            <field name="month" readonly="state != 'draft'"/>
+            <field name="year" readonly="state != 'draft'" options="{'enable_formatting': False}"/>
+            <field name="opening_balance" readonly="state == 'done'"/>
+        </group>
+        <group string="Resultado">
+            <field name="balance_planned" decoration-danger="balance_planned &lt; 0" decoration-success="balance_planned &gt;= 0"/>
+            <field name="balance_actual" decoration-danger="balance_actual &lt; 0"/>
+        </group>
+    </group>
+    <group>
+        <group string="Previsto">
+            <field name="income_planned" string="Receitas"/>
+            <field name="expense_planned" string="Despesas"/>
+            <field name="saving_planned" string="Poupança"/>
+        </group>
+        <group string="Real">
+            <field name="income_actual" string="Recebido"/>
+            <field name="expense_actual" string="Pago"/>
+            <field name="saving_actual" string="Guardado"/>
+        </group>
+    </group>
+    <notebook>
+        <page string="Receitas" name="income"><field name="income_line_ids" context="{'default_line_type': 'income'}" readonly="state == 'done'">
+<list editable="bottom" decoration-danger="line_type == 'expense' and amount_actual &gt; amount_planned" decoration-muted="paid">
+<field name="sequence" widget="handle"/>
+<field name="line_type" column_invisible="1"/>
+<field name="currency_id" column_invisible="1"/>
+<field name="category_id" options="{'no_create': True}"/>
+<field name="name"/>
+
+<field name="due_date" string="Data" optional="show"/>
+<field name="payment_method" optional="hide"/>
+<field name="unit_price" string="Previsto" sum="Previsto"/>
+<field name="quantity" column_invisible="1"/>
+<field name="amount_actual" sum="Real"/>
+<field name="paid" string="Recebido" widget="boolean_toggle"/>
+<field name="difference" sum="Diferença" optional="show"/>
+<field name="is_fixed" optional="hide"/>
+<field name="note" optional="hide"/>
+</list>
+</field></page>
+        <page string="Despesas" name="expense"><field name="expense_line_ids" context="{'default_line_type': 'expense'}" readonly="state == 'done'">
+<list editable="bottom" decoration-danger="line_type == 'expense' and amount_actual &gt; amount_planned" decoration-muted="paid">
+<field name="sequence" widget="handle"/>
+<field name="line_type" column_invisible="1"/>
+<field name="currency_id" column_invisible="1"/>
+<field name="category_id" options="{'no_create': True}"/>
+<field name="name"/>
+
+<field name="due_date" optional="show"/>
+<field name="payment_method" optional="show"/>
+<field name="quantity"/>
+<field name="unit_price"/>
+<field name="amount_planned" sum="Previsto"/>
+<field name="amount_actual" sum="Real"/>
+<field name="paid" string="Pago" widget="boolean_toggle"/>
+<field name="difference" sum="Diferença" optional="show"/>
+<field name="is_fixed" optional="hide"/>
+<field name="note" optional="hide"/>
+</list>
+</field></page>
+        <page string="Poupança" name="saving"><field name="saving_line_ids" context="{'default_line_type': 'saving'}" readonly="state == 'done'">
+<list editable="bottom" decoration-danger="line_type == 'expense' and amount_actual &gt; amount_planned" decoration-muted="paid">
+<field name="sequence" widget="handle"/>
+<field name="line_type" column_invisible="1"/>
+<field name="currency_id" column_invisible="1"/>
+<field name="category_id" options="{'no_create': True}"/>
+<field name="name"/>
+<field name="goal_id" options="{'no_create': True}"/>
+<field name="due_date" string="Data" optional="show"/>
+<field name="payment_method" optional="hide"/>
+<field name="unit_price" string="Previsto" sum="Previsto"/>
+<field name="quantity" column_invisible="1"/>
+<field name="amount_actual" sum="Real"/>
+<field name="paid" string="Guardado" widget="boolean_toggle"/>
+<field name="difference" sum="Diferença" optional="show"/>
+<field name="is_fixed" optional="hide"/>
+<field name="note" optional="hide"/>
+</list>
+</field></page>
+        <page string="Análise 50/30/20" name="rule">
+            <p class="text-muted">Peso de cada grupo nas receitas previstas. Referência flexível: 50% necessidades, 30% desejos, 20% poupança e dívidas.</p>
+            <group>
+                <group>
+                    <field name="need_rate" widget="percentage"/>
+                    <field name="want_rate" widget="percentage"/>
+                    <field name="future_rate" widget="percentage"/>
+                    <field name="unclassified_rate" widget="percentage"/>
+                </group>
+            </group>
+        </page>
+        <page string="Observações" name="note"><field name="note"/></page>
+    </notebook>
+</sheet>
+<chatter/>
+</form>
+        </field>
+    </record>
+    <record id="view_budget_list" model="ir.ui.view">
+        <field name="name">view_budget_list</field>
+        <field name="model">financial.budget</field>
+        <field name="arch" type="xml">
+<list duplicate="false" decoration-danger="balance_planned &lt; 0">
+    <header>
+        <button name="action_export_xlsx" string="Exportar Excel" type="object"/>
+    </header>
+    <field name="name"/>
+    <field name="income_planned" sum="Total"/>
+    <field name="expense_planned" sum="Total"/>
+    <field name="saving_planned" sum="Total"/>
+    <field name="expense_actual" sum="Total"/>
+    <field name="balance_planned"/>
+    <field name="balance_actual"/>
+    <field name="currency_id" column_invisible="1"/>
+    <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'confirmed'"/>
+</list>
+        </field>
+    </record>
+    <record id="view_budget_search" model="ir.ui.view">
+        <field name="name">view_budget_search</field>
+        <field name="model">financial.budget</field>
+        <field name="arch" type="xml">
+<search>
+    <field name="name"/>
+    <field name="year"/>
+    <filter name="date" date="budget_date"/>
+    <separator/>
+    <filter name="open" string="Em aberto" domain="[('state', '!=', 'done')]"/>
+    <filter name="done" string="Fechados" domain="[('state', '=', 'done')]"/>
+    <group expand="0" string="Agrupar por">
+        <filter name="by_year" string="Ano" context="{'group_by': 'budget_date:year'}"/>
+        <filter name="by_state" string="Estado" context="{'group_by': 'state'}"/>
+    </group>
+</search>
+        </field>
+    </record>
+    <record id="action_budget" model="ir.actions.act_window">
+        <field name="name">Orçamentos</field>
+        <field name="res_model">financial.budget</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Crie o orçamento deste mês</p></field>
+    </record>
+</odoo>
