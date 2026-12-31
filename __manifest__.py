@@ -1,0 +1,23 @@
+{
+    "name": "Orçamento Pessoal",
+    "summary": "Orçamento mensal pessoal: receitas, despesas, poupança e metas",
+    "version": "18.0.1.0.0",
+    "category": "Productivity",
+    "author": "Personal",
+    "license": "LGPL-3",
+    "depends": ["mail"],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/security.xml",
+        "data/categories.xml",
+        "views/category_views.xml",
+        "views/template_views.xml",
+        "views/goal_views.xml",
+        "views/budget_views.xml",
+        "views/line_views.xml",
+        "views/menus.xml",
+        "report/budget_report.xml",
+    ],
+    "application": True,
+    "installable": True,
+}
