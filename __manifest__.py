@@ -3,7 +3,7 @@
     "summary": "Orçamento mensal pessoal: receitas, despesas, poupança e metas",
     "version": "18.0.1.0.0",
     "category": "Productivity",
-    "author": "Personal",
+    "author": "Amilton Bandeira",
     "license": "LGPL-3",
     "depends": ["mail"],
     "data": [
