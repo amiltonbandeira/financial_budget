@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_goal_list" model="ir.ui.view">
+        <field name="name">view_goal_list</field>
+        <field name="model">financial.budget.goal</field>
+        <field name="arch" type="xml">
+<list editable="bottom">
+    <field name="name"/>
+    <field name="target_amount"/>
+    <field name="initial_amount"/>
+    <field name="saved_amount"/>
+    <field name="remaining_amount"/>
+    <field name="progress" widget="progressbar"/>
+    <field name="target_date"/>
+    <field name="currency_id" column_invisible="1"/>
+</list>
+        </field>
+    </record>
+    <record id="action_goal" model="ir.actions.act_window">
+        <field name="name">Metas de poupança</field>
+        <field name="res_model">financial.budget.goal</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Crie uma meta, por exemplo o fundo de emergência</p></field>
+    </record>
+</odoo>
