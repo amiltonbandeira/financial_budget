@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_budget_own" model="ir.rule">
+        <field name="name">Orçamento: apenas os próprios (budget)</field>
+        <field name="model_id" ref="model_financial_budget"/>
+        <field name="domain_force">[('user_id', '=', user.id), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_line_own" model="ir.rule">
+        <field name="name">Orçamento: apenas os próprios (line)</field>
+        <field name="model_id" ref="model_financial_budget_line"/>
+        <field name="domain_force">[('user_id', '=', user.id), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_template_own" model="ir.rule">
+        <field name="name">Orçamento: apenas os próprios (template)</field>
+        <field name="model_id" ref="model_financial_budget_template"/>
+        <field name="domain_force">[('user_id', '=', user.id), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_goal_own" model="ir.rule">
+        <field name="name">Orçamento: apenas os próprios (goal)</field>
+        <field name="model_id" ref="model_financial_budget_goal"/>
+        <field name="domain_force">[('user_id', '=', user.id), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
