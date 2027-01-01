@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_budget,budget,model_financial_budget,base.group_user,1,1,1,1
+access_line,line,model_financial_budget_line,base.group_user,1,1,1,1
+access_template,template,model_financial_budget_template,base.group_user,1,1,1,1
+access_goal,goal,model_financial_budget_goal,base.group_user,1,1,1,1
+access_category,category,model_financial_budget_category,base.group_user,1,1,1,1
