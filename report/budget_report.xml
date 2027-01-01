@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_budget_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 t-field="o.name"/>
+                        <p>Titular: <span t-field="o.user_id"/> | Estado: <span t-field="o.state"/></p>
+                        <t t-foreach="[('Receitas', o.income_line_ids), ('Despesas', o.expense_line_ids), ('Poupança', o.saving_line_ids)]" t-as="section">
+                            <h4 class="mt-4" t-out="section[0]"/>
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Descrição</th>
+                                        <th>Categoria</th>
+                                        <th class="text-end">Previsto</th>
+                                        <th class="text-end">Real</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="section[1]" t-as="line">
+                                        <td><span t-field="line.name"/></td>
+                                        <td><span t-field="line.category_id.name"/></td>
+                                        <td class="text-end"><span t-field="line.amount_planned"/></td>
+                                        <td class="text-end"><span t-field="line.amount_actual"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                        <table class="table table-sm mt-4">
+                            <tr><th/><th class="text-end">Previsto</th><th class="text-end">Real</th></tr>
+                            <tr><td>Saldo do mês anterior</td><td class="text-end"><span t-field="o.opening_balance"/></td><td class="text-end"><span t-field="o.opening_balance"/></td></tr>
+                            <tr><td>Receitas</td><td class="text-end"><span t-field="o.income_planned"/></td><td class="text-end"><span t-field="o.income_actual"/></td></tr>
+                            <tr><td>Despesas</td><td class="text-end"><span t-field="o.expense_planned"/></td><td class="text-end"><span t-field="o.expense_actual"/></td></tr>
+                            <tr><td>Poupança</td><td class="text-end"><span t-field="o.saving_planned"/></td><td class="text-end"><span t-field="o.saving_actual"/></td></tr>
+                            <tr><th>Saldo</th><th class="text-end"><span t-field="o.balance_planned"/></th><th class="text-end"><span t-field="o.balance_actual"/></th></tr>
+                        </table>
+                        <t t-if="o.note">
+                            <h5>Observações</h5>
+                            <div t-field="o.note"/>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_budget" model="ir.actions.report">
+        <field name="name">Orçamento (PDF)</field>
+        <field name="model">financial.budget</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">financial_budget.report_budget_document</field>
+        <field name="print_report_name">object.name</field>
+        <field name="binding_model_id" ref="model_financial_budget"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>
