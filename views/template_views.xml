@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_template_list" model="ir.ui.view">
+        <field name="name">view_template_list</field>
+        <field name="model">financial.budget.template</field>
+        <field name="arch" type="xml">
+<list editable="bottom">
+    <field name="line_type"/>
+    <field name="name"/>
+    <field name="category_id" options="{'no_create': True}"/>
+    <field name="goal_id" readonly="line_type != 'saving'" optional="show"/>
+    <field name="amount"/>
+    <field name="frequency"/>
+    <field name="due_day"/>
+    <field name="date_start" optional="show"/>
+    <field name="date_end" optional="show"/>
+    <field name="currency_id" column_invisible="1"/>
+    <field name="active" widget="boolean_toggle"/>
+</list>
+        </field>
+    </record>
+    <record id="view_template_search" model="ir.ui.view">
+        <field name="name">view_template_search</field>
+        <field name="model">financial.budget.template</field>
+        <field name="arch" type="xml">
+<search>
+    <field name="name"/>
+    <filter name="income" string="Receitas fixas" domain="[('line_type', '=', 'income')]"/>
+    <filter name="expense" string="Despesas fixas" domain="[('line_type', '=', 'expense')]"/>
+    <filter name="saving" string="Poupança fixa" domain="[('line_type', '=', 'saving')]"/>
+    <separator/>
+    <filter name="inactive" string="Arquivados" domain="[('active', '=', False)]"/>
+</search>
+        </field>
+    </record>
+    <record id="action_template" model="ir.actions.act_window">
+        <field name="name">Itens fixos</field>
+        <field name="res_model">financial.budget.template</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Registe o salário, a renda e outras receitas ou despesas que se repetem</p></field>
+    </record>
+</odoo>
