@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Orçamento Pessoal" web_icon="financial_budget,static/description/icon.png" groups="base.group_user" sequence="50"/>
+    <menuitem id="menu_budget" name="Orçamentos" parent="menu_root" action="action_budget" sequence="10"/>
+    <menuitem id="menu_template" name="Itens fixos" parent="menu_root" action="action_template" sequence="20"/>
+    <menuitem id="menu_goal" name="Metas" parent="menu_root" action="action_goal" sequence="30"/>
+    <menuitem id="menu_analysis" name="Análise" parent="menu_root" action="action_line_analysis" sequence="40"/>
+    <menuitem id="menu_config" name="Configuração" parent="menu_root" sequence="90"/>
+    <menuitem id="menu_category" name="Categorias" parent="menu_config" action="action_category" sequence="10"/>
+</odoo>
