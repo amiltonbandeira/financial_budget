@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="category_salary" model="financial.budget.category">
+        <field name="name">Salário</field>
+        <field name="category_type">income</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="category_freelance" model="financial.budget.category">
+        <field name="name">Trabalhos extra</field>
+        <field name="category_type">income</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="category_business" model="financial.budget.category">
+        <field name="name">Negócio</field>
+        <field name="category_type">income</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="category_rent_in" model="financial.budget.category">
+        <field name="name">Rendas recebidas</field>
+        <field name="category_type">income</field>
+        <field name="sequence">4</field>
+    </record>
+    <record id="category_invest_in" model="financial.budget.category">
+        <field name="name">Juros e investimentos</field>
+        <field name="category_type">income</field>
+        <field name="sequence">5</field>
+    </record>
+    <record id="category_other_in" model="financial.budget.category">
+        <field name="name">Outras receitas</field>
+        <field name="category_type">income</field>
+        <field name="sequence">6</field>
+    </record>
+    <record id="category_housing" model="financial.budget.category">
+        <field name="name">Habitação / Renda</field>
+        <field name="category_type">expense</field>
+        <field name="sequence">1</field>
+        <field name="nature">need</field>
+    </record>
+    <record id="category_food" model="financial.budget.category">
+        <field name="name">Alimentação</field>
+        <field name="category_type">expense</field>
+        <field name="sequence">2</field>
+        <field name="nature">need</field>
+    </record>
+    <record id="category_utilities" model="financial.budget.category">
+        <field name="name">Água, luz e gás</field>
+        <field name="category_type">expense</field>
+        <field name="sequence">3</field>
+        <field name="nature">need</field>
+    </record>
+    <record id="category_telecom" model="financial.budget.category">
+        <field name="name">Internet e telefone</field>
+        <field name="category_type">expense</field>
+        <field name="sequence">4</field>
+        <field name="nature">need</field>
+    </record>
+    <record id="category_transport" model="financial.budget.category">
+        <field name="name">Transporte e combustível</field>
+        <field name="category_type">expense</field>
+        <field name="sequence">5</field>
+        <field name="nature">need</field>
+    </record>
+    <record id="category_health" model="financial.budget.category">
+        <field name="name">Saúde</field>
+        <field name="category_type">expense</field>
+        <field name="sequence">6</field>
+        <field name="nature">need</field>
+    </record>
+    <record id="category_education" model="financial.budget.category">
+        <field name="name">Educação</field>
+        <field name="category_type">expense</field>
+        <field name="sequence">7</field>
+        <field name="nature">need</field>
+    </record>
+    <record id="category_family" model="financial.budget.category">
+        <field name="name">Apoio à família</field>
+        <field name="category_type">expense</field>
+        <field name="sequence">8</field>
+        <field name="nature">need</field>
+    </record>
+    <record id="category_insurance" model="financial.budget.category">
+        <field name="name">Seguros e impostos</field>
+        <field name="category_type">expense</field>
+        <field name="sequence">9</field>
+        <field name="nature">need</field>
+    </record>
+    <record id="category_leisure" model="financial.budget.category">
+        <field name="name">Lazer e restaurantes</field>
+        <field name="category_type">expense</field>
+        <field name="sequence">10</field>
+        <field name="nature">want</field>
+    </record>
+    <record id="category_clothing" model="financial.budget.category">
+        <field name="name">Roupa e cuidados pessoais</field>
+        <field name="category_type">expense</field>
+        <field name="sequence">11</field>
+        <field name="nature">want</field>
+    </record>
+    <record id="category_home" model="financial.budget.category">
+        <field name="name">Casa e equipamentos</field>
+        <field name="category_type">expense</field>
+        <field name="sequence">12</field>
+        <field name="nature">want</field>
+    </record>
+    <record id="category_subs" model="financial.budget.category">
+        <field name="name">Subscrições</field>
+        <field name="category_type">expense</field>
+        <field name="sequence">13</field>
+        <field name="nature">want</field>
+    </record>
+    <record id="category_gifts" model="financial.budget.category">
+        <field name="name">Presentes e doações</field>
+        <field name="category_type">expense</field>
+        <field name="sequence">14</field>
+        <field name="nature">want</field>
+    </record>
+    <record id="category_loan" model="financial.budget.category">
+        <field name="name">Créditos e dívidas</field>
+        <field name="category_type">expense</field>
+        <field name="sequence">15</field>
+        <field name="nature">debt</field>
+    </record>
+    <record id="category_unexpected" model="financial.budget.category">
+        <field name="name">Imprevistos</field>
+        <field name="category_type">expense</field>
+        <field name="sequence">16</field>
+        <field name="nature">need</field>
+    </record>
+    <record id="category_emergency" model="financial.budget.category">
+        <field name="name">Fundo de emergência</field>
+        <field name="category_type">saving</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="category_goal" model="financial.budget.category">
+        <field name="name">Objetivos</field>
+        <field name="category_type">saving</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="category_investment" model="financial.budget.category">
+        <field name="name">Investimento</field>
+        <field name="category_type">saving</field>
+        <field name="sequence">3</field>
+    </record>
+</odoo>
